@@ -5,12 +5,6 @@
 
 @section('content')
 <main class="flex-1 p-10 overflow-y-auto">
-    @if(session('success'))
-        <div class="mb-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl font-medium flex items-center gap-3">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <div class="mb-4 text-right"> 
         <a href="{{ route('admin.partners.create') }}" class="inline-block px-10 py-3 bg-indigo-600 text-white rounded-2xl font-bold shadow-lg shadow-indigo-100
         hover:bg-indigo-700 active:scale-95 transition">
