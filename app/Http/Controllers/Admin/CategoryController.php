@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Category;
-use Illuminate\Support\Str; // Ditambahkan agar Str::slug() aman digunakan
+use Illuminate\Support\Str;
 
 class CategoryController extends Controller
 {

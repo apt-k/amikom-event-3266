@@ -3,16 +3,19 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Event;
+use App\Models\Category;
+use Illuminate\Support\Facades\Storage;
 
 class EventController extends Controller
 {
-    // Method untuk merender halaman event-detail.blade.php
-    public function show()
+    public function show(Event $event)
     {
-        return view('event-detail');
+        $categories = Category::all();
+
+        return view('event-detail', compact('categories', 'event'));
     }
 
-    // Method untuk merender halaman checkout.blade.php
     public function checkout()
     {
         return view('checkout');

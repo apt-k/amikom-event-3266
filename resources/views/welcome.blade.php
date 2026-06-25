@@ -1,6 +1,5 @@
 @extends('layouts.app')
 @section('content')
-    <!-- Hero Section -->
     <section class="max-w-7xl mx-auto px-6 py-20 flex flex-col md:flex-row items-center gap-12">
         <div class="flex-1 space-y-8">
             <span class="inline-block px-4 py-1.5 bg-indigo-100 text-indigo-700 rounded-full text-sm font-bold uppercase tracking-wider">#1 Event Platform</span>
@@ -22,8 +21,13 @@
         <div class="flex-1 relative">
             <div class="absolute -top-10 -left-10 w-64 h-64 bg-indigo-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
             <div class="absolute -bottom-10 -right-10 w-64 h-64 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
-            <img src="{{ asset('assets/concert.png') }}" alt="Concert" class="rounded-[2rem] shadow-2xl relative z-10 w-full object-cover aspect-[4/5] object-center">
-
+            
+            <img src="{{ ($events->first() && $events->first()->poster_path && Storage::disk('public')->exists($events->first()->poster_path))
+                         ? asset('storage/' . $events->first()->poster_path)
+                         : 'https://placehold.co/400x600' }}" 
+                 alt="{{ $events->first()->title ?? 'AmikomEventHub' }}"
+                 class="w-full h-[500px] object-cover rounded-[2.5rem] shadow-2xl border-8 border-white transition-transform duration-500">
+            
             <div class="absolute -bottom-6 -left-6 glass p-6 rounded-2xl shadow-xl z-20 border border-white">
                 <div class="flex items-center gap-4">
                     <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
@@ -40,7 +44,6 @@
         </div>
     </section>
 
-    <!-- Events Grid -->
     <section id="events" class="max-w-7xl mx-auto px-6 py-20">
         <div class="text-center max-w-2xl mx-auto mb-12">
             <h2 class="text-3xl font-extrabold mb-2">Event Terdekat</h2>
@@ -62,7 +65,12 @@
             @foreach($events as $event)
                 <div class="group bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
                     <div class="relative overflow-hidden aspect-video bg-slate-100">
-                        <img src="https://placehold.co/600x400" alt="{{ $event->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <img src="{{ ($event->poster_path && Storage::disk('public')->exists($event->poster_path))
+                                     ? asset('storage/' . $event->poster_path)
+                                     : 'https://placehold.co/600x400' }}" 
+                             alt="{{ $event->title }}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        
                         <div class="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur rounded-lg text-xs font-bold uppercase text-indigo-600">
                             {{ $event->category->name }}
                         </div>
@@ -77,9 +85,7 @@
                         </div>
                         <div class="flex justify-between items-center pt-4 border-t">
                             <span class="text-2xl font-black text-indigo-600">Rp {{ number_format($event->price, 0, ',', '.') }}</span>
-                            <a href="{{ url('event/1') }}" class="px-5 py-2 bg-indigo-50 text-indigo-600 rounded-xl font-bold hover:bg-indigo-600 hover:text-white transition">
-                                Lihat Detail
-                            </a>
+                            <a href="{{ route('events.show', $event->id) }}" class="px-5 py-2 bg-indigo-50 text-indigo-600 rounded-xl font-bold hover:bg-indigo-600 hover:text-white transition">Lihat Detail</a>
                         </div>
                     </div>
                 </div>    
@@ -87,7 +93,6 @@
         </div>
     </section>
 
-    <!-- Partner Grid -->
     <section class="max-w-7xl mx-auto px-6 py-20 border-t border-slate-100">
         <div class="text-center mb-12">
             <h2 class="text-xs uppercase tracking-widest text-indigo-600 font-black mb-2">Official Partners</h2>
